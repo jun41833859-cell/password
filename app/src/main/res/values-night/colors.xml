@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FFFFFFFF</color>
+    <color name="white">#FF000000</color>
+    <color name="purple_start">#FF8B5CF6</color>
+    <color name="purple_end">#FFEC4899</color>
+
+    <!-- Message Colors -->
+    <color name="error_background">#4a1e1e</color>
+    <color name="error_text">#fca5a5</color>
+    <color name="success_background">#164e36</color>
+    <color name="success_text">#86efac</color>
+    <color name="gray">#FF999999</color>
+</resources>

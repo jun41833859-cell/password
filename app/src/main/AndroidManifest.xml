@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.my">
+
+    <!-- 注意：剪贴板功能不需要读写存储权限，这些权限可以根据实际需求保留或删除 -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.biometrics.fingerprint" android:required="false" />
+    <uses-feature android:name="android.hardware.biometrics.face" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/lock1"
+        android:label="My"
+        android:requestLegacyExternalStorage="true"
+        android:theme="@style/Theme.My">
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:windowFullscreen="true"
+            android:windowContentOverlay="@null"
+            android:windowTranslucentStatus="true"
+            android:windowTranslucentNavigation="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:windowFullscreen="true"
+            android:windowContentOverlay="@null"
+            android:windowTranslucentStatus="true"
+            android:windowTranslucentNavigation="true" />
+    </application>
+
+</manifest>

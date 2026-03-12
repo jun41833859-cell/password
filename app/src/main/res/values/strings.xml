@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">My</string>
+    <string name="mimascq">🔐密码生成器</string>
+    <string name="sanwei">3位</string>
+    <string name="shengcheng">生成</string>
+    <string name="qingchu">清除</string>
+    <string name="fuzhi">复制</string>
+    <string name="exmpale">展示图片</string>
+    <string name="hint_char_count">3位</string>
+    <string name="button_generate">生成</string>
+    <string name="button_clear">清除</string>
+    <string name="button_copy">复制</string>
+    <string name="shishi_shouqi">试试手感</string>
+    <string name="reset">复位</string>
+    <string name="error_input_invalid">请输入正好3个字母或数字！</string>
+    <string name="error_generate_failed">生成密码时出错: %s</string>
+    <string name="error_empty_password">没有密码可复制！</string>
+    <string name="toast_password_copied">密码已复制: %s</string>
+    <string name="message_copy_success">密码已复制到剪贴板！</string>
+    <string name="error_copy_failed">复制失败,请手动复制</string>
+</resources>

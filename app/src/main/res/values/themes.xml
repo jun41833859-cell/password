@@ -1,0 +1,32 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.My" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+        <!-- 全屏显示相关属性 -->
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+
+        <!-- 允许内容延伸到系统栏区域 -->
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o">shortEdges</item>
+
+        <!-- 确保系统栏背景透明 -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!-- 防止系统栏区域的背景显示 -->
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+
+    <style name="Theme.My" parent="Base.Theme.My" />
+
+    <!-- 全屏图片查看专用主题 -->
+    <style name="Theme.My.FullscreenImage" parent="Theme.My">
+        <!-- 额外的全屏配置 -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>
