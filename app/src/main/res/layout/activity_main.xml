@@ -5,172 +5,47 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/gradient_background"
-    tools:context=".MainActivity"
-    android:fitsSystemWindows="false">
+    tools:context=".MainActivity">
 
-    <androidx.cardview.widget.CardView
-        android:layout_width="0dp"
+    <!-- 顶部栏 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        app:cardCornerRadius="12dp"
-        app:cardElevation="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_max="420dp">
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
+        <ImageView
+            android:id="@+id/userAvatarImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/avatar_bg"
+            android:contentDescription="用户头像"
+            android:scaleType="centerCrop"
+            android:clickable="true"
+            android:focusable="true"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/appTitle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:padding="30dp">
+            android:text="我的应用"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/userAvatarImageView"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/userAvatarImageView" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- 备忘录按钮 -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/memoButton"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="备忘录"
-                android:textColor="@color/purple_start"
-                android:textStyle="bold"
-                app:icon="@android:drawable/ic_menu_edit"
-                app:iconTint="@color/purple_start"
-                app:layout_constraintEnd_toStartOf="@+id/userAvatarImageView"
-                app:layout_constraintTop_toTopOf="@+id/userAvatarImageView"
-                app:layout_constraintBottom_toBottomOf="@+id/userAvatarImageView"
-                android:layout_marginEnd="8dp" />
+    <!-- 主要内容区域 -->
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
 
-            <!-- 用户头像 -->
-            <ImageView
-                android:id="@+id/userAvatarImageView"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:background="@drawable/avatar_bg"
-                android:contentDescription="用户头像"
-                android:scaleType="centerCrop"
-                android:clickable="true"
-                android:focusable="true"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginBottom="10dp" />
-
-            <TextView
-                android:id="@+id/titleTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/mimascq"
-                android:textColor="@color/black"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/userAvatarImageView" />
-
-            <!-- 密码长度输入和生成按钮区域 -->
-            <EditText
-                android:id="@+id/inputChars"
-                android:layout_width="60dp"
-                android:layout_height="48dp"
-                android:background="@drawable/edittext_background"
-                android:gravity="center"
-                android:hint="@string/sanwei"
-                android:inputType="text"
-                android:maxLength="3"
-                android:padding="10dp"
-                android:textSize="16sp"
-                app:layout_constraintHorizontal_chainStyle="packed"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="@+id/generateButton"
-                app:layout_constraintBottom_toBottomOf="@+id/generateButton"
-                app:layout_constraintEnd_toStartOf="@+id/generateButton" />
-
-            <Button
-                android:id="@+id/generateButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginTop="25dp"
-                android:backgroundTint="#3498db"
-                android:text="@string/shengcheng"
-                android:textColor="@android:color/white"
-                app:layout_constraintEnd_toStartOf="@+id/clearButton"
-                app:layout_constraintStart_toEndOf="@+id/inputChars"
-                app:layout_constraintTop_toBottomOf="@id/titleTextView" />
-
-            <Button
-                android:id="@+id/clearButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:backgroundTint="#e74c3c"
-                android:text="@string/qingchu"
-                android:textColor="@android:color/white"
-                app:layout_constraintStart_toEndOf="@id/generateButton"
-                app:layout_constraintTop_toTopOf="@id/generateButton"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <!-- 带符号开关 -->
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/symbolSwitch"
-                android:layout_width="117dp"
-                android:layout_height="41dp"
-                android:layout_marginTop="8dp"
-                android:checked="true"
-                android:text="符号开关"
-                app:layout_constraintStart_toStartOf="@+id/inputChars"
-                app:layout_constraintTop_toBottomOf="@+id/generateButton" />
-
-            <!-- 密码输出区域 -->
-            <TextView
-                android:id="@+id/passwordOutput"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/success_background"
-                android:fontFamily="monospace"
-                android:gravity="center"
-                android:minHeight="48dp"
-                android:padding="15dp"
-                android:textColor="@color/black"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toStartOf="@+id/copyButton"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/symbolSwitch" />
-
-            <Button
-                android:id="@+id/copyButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:backgroundTint="#2ecc71"
-                android:enabled="false"
-                android:text="@string/fuzhi"
-                android:textColor="@android:color/white"
-                app:layout_constraintBottom_toBottomOf="@id/passwordOutput"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/passwordOutput"
-                app:layout_constraintTop_toTopOf="@id/passwordOutput" />
-
-            <!-- 消息提示区域 -->
-            <TextView
-                android:id="@+id/messageTextView"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="30dp"
-                android:padding="10dp"
-                android:textAlignment="center"
-                android:textStyle="bold"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/passwordOutput"
-                tools:text="这是一条消息"
-                tools:visibility="visible" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.cardview.widget.CardView>
 </androidx.constraintlayout.widget.ConstraintLayout>

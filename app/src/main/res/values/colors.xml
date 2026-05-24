@@ -2,8 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="purple_start">#FF6E8EFB</color>
-    <color name="purple_end">#FFA777E3</color>
+    <color name="purple_start">#F09819</color>
+    <color name="purple_end">#EDDE5D</color>
+    <color name="warm_start">#F09819</color>
+    <color name="warm_end">#EDDE5D</color>
 
     <!-- Message Colors -->
     <color name="error_background">#ffecec</color>
@@ -11,4 +13,12 @@
     <color name="success_background">#eafaf1</color>
     <color name="success_text">#27ae60</color>
     <color name="gray">#FF666666</color>
+
+    <!-- Semantic Colors -->
+    <color name="surface_color">#FFFFFF</color>
+    <color name="background_color">#F8F9FA</color>
+    <color name="input_field_color">#F5F5F5</color>
+    <color name="primary_text_color">#000000</color>
+    <color name="secondary_text_color">#888888</color>
+    <color name="primary_color">#3498db</color>
 </resources>

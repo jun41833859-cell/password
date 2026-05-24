@@ -1,9 +1,15 @@
+
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.ksp)
 }
 
 android {
+    signingConfigs {
+        create("released") {
+            storeFile = file("D:\\1\\my")
+        }
+    }
     namespace = "com.example.my"
     compileSdk = 36
 
@@ -30,13 +36,21 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
     buildFeatures {
         viewBinding = true
     }
+
+    packaging {
+        resources {
+            excludes += "/META-INF/INDEX.LIST"
+            excludes += "/META-INF/DEPENDENCIES"
+            excludes += "/META-INF/io.netty.versions.properties"
+        }
+    }
 }
+
+
+
 
 dependencies {
 
@@ -50,6 +64,23 @@ dependencies {
     implementation("com.github.chrisbanes:PhotoView:2.3.0")
     implementation("com.github.bumptech.glide:glide:5.0.5")
     implementation("androidx.biometric:biometric:1.2.0-alpha05")
+    
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    
+    implementation(libs.okhttp)
+    implementation(libs.gson)
+    
+    // AWS S3 SDK v2
+    implementation("software.amazon.awssdk:s3:2.21.44")
+    implementation("software.amazon.awssdk:auth:2.21.44")
+    implementation("software.amazon.awssdk:regions:2.21.44")
+    implementation("software.amazon.awssdk:url-connection-client:2.21.44")
+    
+    implementation("androidx.fragment:fragment-ktx:1.6.2")
+    implementation("androidx.viewpager2:viewpager2:1.0.0")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

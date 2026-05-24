@@ -4,10 +4,6 @@
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
 
-        <!-- 全屏显示相关属性 -->
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:windowContentOverlay">@null</item>
-
         <!-- 允许内容延伸到系统栏区域 -->
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="o">shortEdges</item>
 
